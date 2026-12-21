@@ -8,7 +8,7 @@ Status (20 Dec 2026): private test build only. Nothing is online yet. Rick decid
 - `papers.json`: the briefings, made by `tools/build_papers.py` from `papers/weekly/*.md`
 - `data/`: forecasts, glossary, country files, money trails, sanctions, shadow fleet, news (free articles only), old podcast, world map
 - `js/config.js` + `js/backend.js`: optional Firebase backend for the friends leaderboard and alerts (off while `firebase: null`)
-- `sw.js`: offline cache. `firebase-messaging-sw.js`: shows alerts. `.github/workflows/notify.yml` + `tools/notify.mjs`: sends the 08:00 alert
+- `sw.js`: offline cache. `firebase-messaging-sw.js`: shows alerts. `.github/workflows/notify.yml` + `tools/notify.mjs`: sends the 08:00 alert. `.github/workflows/news.yml` + `tools/fetch_news.py`: collects free-outlet headlines into `data/autonews.json` every 6 hours (readers' own topics search it)
 
 ## Adding a new briefing (Wednesday and Sunday)
 1. Put the paper in `papers/weekly/` as before. Add a section at the end:

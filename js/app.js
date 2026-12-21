@@ -207,10 +207,18 @@ const FREE = ['aljazeera.com', 'apnews.com', 'bbc.com', 'bbc.co.uk', 'theguardia
 const OUTLET = {'aljazeera.com': 'Al Jazeera', 'apnews.com': 'AP', 'bbc.com': 'BBC', 'bbc.co.uk': 'BBC', 'theguardian.com': 'The Guardian', 'france24.com': 'France 24', 'dw.com': 'DW', 'npr.org': 'NPR', 'euronews.com': 'Euronews', 'rferl.org': 'RFE/RL', 'voanews.com': 'VOA', 'theconversation.com': 'The Conversation', 'crisisgroup.org': 'Crisis Group', 'eurasiareview.com': 'Eurasia Review', 'newarab.com': 'The New Arab', 'middleeasteye.net': 'Middle East Eye', 'therecord.media': 'The Record', 'coindesk.com': 'CoinDesk', '38north.org': '38 North', 'news.un.org': 'UN News'};
 let myTopics = store.get('mytopics', []), newsCache = {}, newsBusy = null, newsNext = 0;
 const topicKey = t => 'my:' + t.toLowerCase();
+// Headlines on a topic: first from data/autonews.json (collected every 6 hours from free outlets by tools/fetch_news.py),
+// then, if that finds nothing, a live GDELT search limited to the same kind of free outlets.
+let autoNews = null;
+const norm = s => String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
 async function fetchTopic(name) {
-  const words = name.replace(/["()]/g, ' ').split(/\s+/).filter(w => w.length > 2);
+  const words = norm(name).replace(/["()]/g, ' ').split(/\s+/).filter(w => w.length > 1);
   if (!words.length) { newsCache[name] = {at: Date.now(), items: [], err: 'Use a longer word for this topic.'}; return; }
-  const q = `${words.join(' ')} (${FREE.map(d => 'domainis:' + d).join(' OR ')}) sourcelang:english`;
+  try { if (!autoNews) { const r = await fetch('data/autonews.json', {cache: 'no-cache'}); autoNews = r.ok ? (await r.json()).items || [] : []; } } catch { autoNews = []; }
+  const hit = it => { const t = ' ' + norm(it.h + ' ' + it.s).replace(/[^a-z0-9]+/g, ' ') + ' '; return words.every(w => t.includes(' ' + w.replace(/[^a-z0-9]+/g, ' ').trim())); };
+  const local = autoNews.filter(hit).slice(0, 30);
+  if (local.length) { newsCache[name] = {at: Date.now(), items: local}; return; }
+  const q = `${words.filter(w => w.length > 2).join(' ') || name} (${FREE.map(d => 'domainis:' + d).join(' OR ')}) sourcelang:english`;
   const url = 'https://api.gdeltproject.org/api/v2/doc/doc?' + new URLSearchParams({query: q, mode: 'artlist', format: 'json', maxrecords: '30', sort: 'datedesc', timespan: '1month'});
   const wait = newsNext - Date.now(); if (wait > 0) await new Promise(r => setTimeout(r, wait));   // the service allows one search every 5 seconds
   newsNext = Date.now() + 5500;
@@ -222,7 +230,7 @@ async function fetchTopic(name) {
       .filter(x => { const k = x.title.toLowerCase().slice(0, 60); if (seen.has(k)) return false; seen.add(k); return true; }).slice(0, 15)
       .map(x => ({src: OUTLET[FREE.find(d => x.domain === d || x.domain.endsWith('.' + d))] || x.domain, d: `${x.seendate.slice(0, 4)}-${x.seendate.slice(4, 6)}-${x.seendate.slice(6, 8)}`, h: x.title, u: x.url}));
     newsCache[name] = {at: Date.now(), items};
-  } catch { newsCache[name] = {at: Date.now(), items: [], err: 'Automatic headlines could not load here. They work once the app is online at its own address.'}; }
+  } catch { newsCache[name] = {at: Date.now(), items: []}; }
 }
 function ensureTopic(name) {
   const c = newsCache[name];
@@ -230,7 +238,7 @@ function ensureTopic(name) {
   newsBusy = name;
   fetchTopic(name).finally(() => { newsBusy = null; if (route()[0] === 'news') render(true); });
 }
-const autoRow = n => `<a class="row" href="${esc(n.u)}" target="_blank" rel="noopener" style="display:block;text-decoration:none;color:inherit"><span class="k">${esc(n.src)} · ${esc(dm(n.d))}</span><b style="display:block;margin-top:3px">${esc(n.h)}</b><span style="font-size:14px;font-weight:600;color:var(--acc)">Open original ↗</span></a>`;
+const autoRow = n => `<a class="row" href="${esc(/^https:\/\//.test(n.u) ? n.u : '#news')}" target="_blank" rel="noopener" style="display:block;text-decoration:none;color:inherit"><span class="k">${esc(n.src)} · ${esc(dm(n.d))}</span><b style="display:block;margin-top:3px">${esc(n.h)}</b>${n.s ? `<span style="display:block;color:var(--mute);font-size:15px;margin-top:2px">${esc(n.s)}</span>` : ''}<span style="font-size:14px;font-weight:600;color:var(--acc)">Open original ↗</span></a>`;
 
 function vNews() {
   const mine = [...D.news.topics.filter(t => follow.includes(t.id)), ...myTopics.map(t => ({id: topicKey(t), name: t, own: true, items: []}))];
@@ -241,13 +249,13 @@ function vNews() {
   const autoHtml = !auto ? '<p class="empty">Finding headlines…</p>'
     : auto.err ? `<p class="empty">${esc(auto.err)}</p>`
     : auto.items.length ? auto.items.map(autoRow).join('')
-    : `<p class="empty">No headlines on ${esc(cur.name)} from free outlets in the last month. Try a shorter or broader topic.</p>`;
+    : `<p class="empty">No recent headlines on ${esc(cur.name)} from free outlets. Try a shorter or broader topic, such as one country or one name.</p>`;
   return header('News') + `<div class="wrap"><p class="sub">Other outlets' reporting on topics you follow, from free-to-read sources only. Add any topic you like.</p>
     <div class="pills">${topics.map(t => `<button class="pill" data-topic="${esc(t.id)}" aria-pressed="${t === cur}">${esc(t.name)}</button>`).join('')}<button class="pill" id="add-topic">+ Add topic</button><button class="pill" id="edit-topics">Edit</button></div>
     ${cur && cur.items.length ? `<div class="lbl">PICKED FOR YOU</div>` + cur.items.map(n => `<div class="row" style="display:block"><span class="k">${esc(n.src)} · ${esc(dm(n.d))}</span><b style="margin:3px 0">${esc(n.h)}</b><span style="color:var(--mute);font-size:15px">${esc(n.s)}</span><br><a href="${esc(n.u)}" target="_blank" rel="noopener" style="font-size:14px;font-weight:600">Open original ↗</a></div>`).join('') + '<div class="lbl">LATEST HEADLINES</div>' : ''}
     ${cur ? autoHtml : ''}
     ${cur?.own ? `<button class="btn" data-untopic="${esc(cur.name)}" style="margin-top:14px">Stop following ${esc(cur.name)}</button>` : ''}
-    <p class="k" style="margin:16px 0">Latest headlines come from ${FREE.length} free outlets, such as Al Jazeera, AP, BBC, The Guardian and DW. Headlines link to the original article.</p></div>`;
+    <p class="k" style="margin:16px 0">Latest headlines come from free-to-read outlets only, such as Al Jazeera, BBC, The Guardian, DW and France 24, refreshed every 6 hours. Each links to the original article.</p></div>`;
 }
 function addTopicSheet() {
   const s = sheet(`<h3>Follow a topic</h3><p class="k" style="margin-top:-6px">A country, a conflict, a company, a person in the news. Short topics find the most, for example "Taiwan", "Wagner" or "Lazarus hackers".</p>
