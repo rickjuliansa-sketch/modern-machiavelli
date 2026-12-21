@@ -9,6 +9,6 @@ window.MM_CONFIG = {
     messagingSenderId: '164603972257',
     appId: '1:164603972257:web:d9393a60037af9de893ee0'
   },
-  vapidKey: null,   // Web Push key from Firebase > Project settings > Cloud Messaging (needed for alerts)
+  vapidKey: 'BAByTQ6h6jGsgZCqp9qIQAZNcvwB_rTtq9KP9vyJmHWa2-Qpf8-FFO6sGnphAQCT5QVoPUYRrDJX9VPy9ZM3CzA',   // Web Push key (public) from Firebase > Project settings > Cloud Messaging
   sdk: '13.4.0'
 };
