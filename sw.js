@@ -1,6 +1,6 @@
 // Modern Machiavelli service worker: keeps the app and the papers readable offline.
 // Bump VERSION whenever index.html, lib/ or icons change.
-const VERSION = 'mm-v3';
+const VERSION = 'mm-v4';
 const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'lib/marked.js', 'lib/purify.js',
   'css/app.css', 'js/config.js', 'js/backend.js', 'js/themes.js', 'js/app.js',
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/favicon-48.png', 'papers.json',
