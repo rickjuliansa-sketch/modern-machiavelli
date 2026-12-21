@@ -1,0 +1,98 @@
+[
+ {
+  "id": "iran-oil",
+  "title": "Iranian oil to China",
+  "paper": "2026-12-08",
+  "map": true,
+  "goods": [
+   [
+    "Tankers switch off transponders and transfer cargoes ship-to-ship off Malaysia or in the Gulf of Oman",
+    "CR"
+   ],
+   [
+    "The oil is documented as Malaysian or Omani",
+    "CR"
+   ],
+   [
+    "Chinese independent refiners in Shandong buy it at a discount",
+    "CR"
+   ]
+  ],
+  "money": [
+   [
+    "Payment in yuan through small Chinese banks and CIPS, with Bank of Kunlun as a key link",
+    "CR"
+   ],
+   [
+    "Barter via an entity called ChuXin: about 70% to Iranian infrastructure; no registry record found",
+    "CR"
+   ]
+  ],
+  "figure": {
+   "label": "Iranian crude loadings, 2026",
+   "rows": [
+    [
+     "Mar",
+     2000,
+     "≈2m b/d"
+    ],
+    [
+     "Jul",
+     740,
+     "≈740k"
+    ],
+    [
+     "Aug",
+     240,
+     "220–255k"
+    ]
+   ],
+   "source": "Reuters summary of tanker tracking",
+   "tag": "CR"
+  }
+ },
+ {
+  "id": "gulf-affinity",
+  "title": "Gulf sovereign money to Affinity Partners",
+  "paper": "2026-11-03",
+  "map": false,
+  "goods": [],
+  "money": [
+   [
+    "Saudi Arabia's Public Investment Fund places about $2 billion with Affinity Partners in 2022, overriding its own advisers' concerns",
+    "CR"
+   ],
+   [
+    "Affinity draws almost all of its capital from Gulf states",
+    "CR"
+   ],
+   [
+    "The firm operates outside the US foreign-agent disclosure regime",
+    "AI"
+   ]
+  ],
+  "note": "This trail shows only the documented layer. The book's allegations are covered in the briefing and are not shown here."
+ },
+ {
+  "id": "africa-corps",
+  "title": "Who pays Russia's forces in Mali",
+  "paper": "2026-11-24",
+  "map": false,
+  "goods": [],
+  "money": [
+   [
+    "Cash from the Malian treasury for Wagner's services",
+    "CR"
+   ],
+   [
+    "Funding from Moscow itself, according to some investigators",
+    "AA"
+   ],
+   [
+    "Since 2025: a gold refinery partnership and mining licences for Russian firms",
+    "CR"
+   ]
+  ],
+  "note": "Little evidence supports the popular 'gold for guns' picture of soldiers paid directly in mines."
+ }
+]

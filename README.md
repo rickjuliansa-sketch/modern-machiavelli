@@ -1,0 +1,39 @@
+# Modern Machiavelli app
+
+An installable web app (PWA) for the Modern Machiavelli briefings. Plain HTML, CSS and JavaScript, no build step.
+Status (20 Dec 2026): private test build only. Nothing is online yet. Rick decides when it goes public.
+
+## What is where
+- `index.html`, `css/app.css`, `js/app.js` (screens), `js/themes.js` (12 city themes), `lib/` (marked, DOMPurify)
+- `papers.json`: the briefings, made by `tools/build_papers.py` from `papers/weekly/*.md`
+- `data/`: forecasts, glossary, country files, money trails, sanctions, shadow fleet, news (free articles only), old podcast, world map
+- `js/config.js` + `js/backend.js`: optional Firebase backend for the friends leaderboard and alerts (off while `firebase: null`)
+- `sw.js`: offline cache. `firebase-messaging-sw.js`: shows alerts. `.github/workflows/notify.yml` + `tools/notify.mjs`: sends the 08:00 alert
+
+## Adding a new briefing (Wednesday and Sunday)
+1. Put the paper in `papers/weekly/` as before. Add a section at the end:
+   ```
+   ## Two-minute summary
+   One-paragraph bottom line.
+   - point 1 (five bullets)
+   Watch: what to look for next
+   Tags: Geopolitics, Money
+   Region: Asia
+   Countries: CN, US
+   ```
+   (Or add the same fields to `data/summaries.json`.) A line `**Forecast (logged):** ... Probability N%` is picked up automatically into `data/forecasts.json`; fill in its `due` date.
+2. Run `python3 -I tools/build_papers.py <weekly_dir> papers.json`.
+3. When a forecast resolves, set its `outcome` to 1 (yes) or 0 (no) in `data/forecasts.json`.
+4. News: add free-to-read articles only to `data/news.json` (headline, source, date, 2-line summary in our words, link). Never copy articles.
+5. Publish the updated files (for now: update the private test artifact; later: push to the hosting repo).
+
+## Turn on alerts and the leaderboard (needs Rick, free)
+Both need a small free backend: Firebase, Spark plan (no card needed). Not set up yet.
+1. console.firebase.google.com > Add project > "modern-machiavelli" > turn off Google Analytics > Create.
+2. Build > Authentication > Get started > Anonymous > Enable.
+3. Build > Firestore Database > Create database > production mode > a European location.
+4. Project settings (gear) > General > Your apps > Web (</>) > register "MM app" > copy the config into `js/config.js`.
+5. Project settings > Cloud Messaging > Web Push certificates > Generate key pair > copy it into `vapidKey`.
+6. Project settings > Service accounts > Generate new private key > save the JSON as the GitHub secret `FIREBASE_SERVICE_ACCOUNT`.
+7. Firestore rules: players and push docs writable only by their own anonymous user; players readable by all.
+Alerts and installing only work once the app is online over https (GitHub Pages, which needs a public repo Rick creates).

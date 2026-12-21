@@ -1,0 +1,206 @@
+[
+ {
+  "iso": "RU",
+  "name": "Russia",
+  "bloc": "BRICS · SCO",
+  "line": "A great power under heavy sanctions, working through tankers, mercenaries and partners to keep revenue and reach.",
+  "timeline": [
+   [
+    "Apr 2025",
+    "Estonia detains the falsely flagged tanker Kiwala",
+    "CR"
+   ],
+   [
+    "Jun 2025",
+    "Wagner leaves Mali; the state-run Africa Corps takes over",
+    "CR"
+   ],
+   [
+    "Sep 2025",
+    "France begins boarding falsely flagged tankers",
+    "CR"
+   ],
+   [
+    "13 Nov 2026",
+    "EU Operation IRINI boards the MIDAG in the Mediterranean",
+    "VF"
+   ]
+  ],
+  "papers": [
+   "2026-11-17",
+   "2026-11-24",
+   "2026-10-27"
+  ],
+  "forecasts": [
+   "F-2026-11-17",
+   "F-2026-11-24"
+  ],
+  "watch": "Shadow tankers moving onto the Russian registry, which ends the legal basis for boarding."
+ },
+ {
+  "iso": "CN",
+  "name": "China",
+  "bloc": "BRICS · SCO",
+  "line": "The main buyer of sanctioned oil and the dominant refiner of critical minerals, using both as leverage.",
+  "timeline": [
+   [
+    "Apr 2025",
+    "Export licences required for seven heavy rare earths",
+    "CR"
+   ],
+   [
+    "Oct 2025",
+    "Broad new mineral and battery controls announced",
+    "CR"
+   ],
+   [
+    "7 Nov 2025",
+    "Those controls suspended for a year",
+    "CR"
+   ],
+   [
+    "9 Nov 2026",
+    "Suspension extended only to 10 Jan 2027",
+    "CR"
+   ]
+  ],
+  "papers": [
+   "2026-12-15",
+   "2026-12-08",
+   "2026-10-27"
+  ],
+  "forecasts": [
+   "F-2026-12-15",
+   "F-2026-10-27"
+  ],
+  "watch": "A Ministry of Commerce notice before 10 January 2027."
+ },
+ {
+  "iso": "IR",
+  "name": "Iran",
+  "bloc": "BRICS · SCO",
+  "line": "An oil exporter whose sanctions-proof payment network was undone by a naval blockade.",
+  "timeline": [
+   [
+    "2023",
+    "Joins the SCO",
+    "VF"
+   ],
+   [
+    "Mar 2026",
+    "Crude loadings around 2 million barrels a day",
+    "CR"
+   ],
+   [
+    "Jul 2026",
+    "No cargoes reach China from the Gulf after 14 July",
+    "CR"
+   ],
+   [
+    "Aug 2026",
+    "Loadings fall to 220,000–255,000 barrels a day",
+    "CR"
+   ]
+  ],
+  "papers": [
+   "2026-12-08",
+   "2026-10-27"
+  ],
+  "forecasts": [
+   "F-2026-12-08"
+  ],
+  "watch": "Any deal that lifts the blockade, and exports above 1 million barrels a day."
+ },
+ {
+  "iso": "AE",
+  "name": "United Arab Emirates",
+  "bloc": "BRICS",
+  "line": "A trusted Western partner that also hosts hundreds of sanctioned firms: the Gulf switchboard.",
+  "timeline": [
+   [
+    "Jul 2025",
+    "A UAE firm is designated by the US; it later reappears as a new company",
+    "VF"
+   ],
+   [
+    "Apr 2026",
+    "US targets an 'Iranian and Russian petroleum sales empire' run from a UAE group",
+    "VF"
+   ],
+   [
+    "Aug 2026",
+    "US 'Operation Economic Outcast' hits nearly 60 targets, many in the UAE",
+    "VF"
+   ]
+  ],
+  "papers": [
+   "2026-12-01",
+   "2026-11-03"
+  ],
+  "forecasts": [
+   "F-2026-12-01"
+  ],
+  "watch": "Sanctions on a major UAE bank, exchange house or free-zone authority."
+ },
+ {
+  "iso": "ZA",
+  "name": "South Africa",
+  "bloc": "BRICS",
+  "line": "Off the money-laundering grey list, but facing a harder test of results in 2027.",
+  "timeline": [
+   [
+    "Feb 2023",
+    "Grey-listed by the FATF, with eight areas to fix",
+    "VF"
+   ],
+   [
+    "24 Oct 2025",
+    "Removed from the grey list",
+    "VF"
+   ],
+   [
+    "Feb 2027",
+    "Possible FATF on-site visit",
+    "VF"
+   ],
+   [
+    "Oct 2027",
+    "Possible plenary discussion of the evaluation",
+    "VF"
+   ]
+  ],
+  "papers": [
+   "2026-11-10",
+   "2026-10-27"
+  ],
+  "forecasts": [
+   "F-2026-11-10"
+  ],
+  "watch": "Prosecutions, confiscations and convictions: the results the 2027 assessment will look for."
+ },
+ {
+  "iso": "ML",
+  "name": "Mali",
+  "bloc": "Sahel juntas (AES)",
+  "line": "A military government protected by Russian forces, paid mostly in cash rather than gold.",
+  "timeline": [
+   [
+    "Jun 2025",
+    "Wagner departs; Russia's Africa Corps remains",
+    "CR"
+   ],
+   [
+    "2025–26",
+    "Russian firms pursue a gold refinery and mining licences",
+    "CR"
+   ]
+  ],
+  "papers": [
+   "2026-11-24"
+  ],
+  "forecasts": [
+   "F-2026-11-24"
+  ],
+  "watch": "Base withdrawals, and whether the Russian-backed refinery starts production."
+ }
+]

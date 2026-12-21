@@ -1,0 +1,19 @@
+# Sends the "new briefing" alert at 08:00 Amsterdam time on Wednesday and Sunday,
+# but only if papers.json has a paper dated today. Needs the FIREBASE_SERVICE_ACCOUNT secret (see README).
+name: New briefing alert
+on:
+  schedule:
+    - cron: '0 6,7 * * 0,3'   # 06:00 and 07:00 UTC; the script only sends when it is 08:00 in Amsterdam
+  workflow_dispatch: {}
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm install --no-save firebase-admin@13
+      - run: node tools/notify.mjs
+        env:
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+          FORCE: ${{ github.event_name == 'workflow_dispatch' && '1' || '' }}

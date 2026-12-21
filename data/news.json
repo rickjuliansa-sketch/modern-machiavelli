@@ -1,0 +1,54 @@
+{
+ "updated": "2026-12-20",
+ "topics": [
+  {
+   "id": "iran-war",
+   "name": "Iran war",
+   "items": [
+    {
+     "src": "Hydrocarbon Processing",
+     "d": "2026-11-19",
+     "h": "Without Iranian oil, China's small refiners face pain but not collapse",
+     "s": "Shandong's independent refiners run at about 55% as they buy Iraqi and other crude at a premium.",
+     "u": "https://www.hydrocarbonprocessing.com/news/2026/11/without-iranian-oil-chinas-small-refiners-face-pain-but-not-collapse/"
+    },
+    {
+     "src": "The New Arab (Reuters)",
+     "d": "2026-09-10",
+     "h": "How China and Iran used barter system to dodge US sanctions",
+     "s": "Payments routed through an entity called ChuXin, with most of the money going to Iranian infrastructure.",
+     "u": "https://www.newarab.com/news/how-china-and-iran-used-barter-system-dodge-us-sanctions"
+    },
+    {
+     "src": "Eurasia Review",
+     "d": "2026-09-04",
+     "h": "China still buying Iranian oil, but volumes fall under US blockade",
+     "s": "Payments kept moving in yuan through small Chinese banks while the cargoes dried up.",
+     "u": "https://www.eurasiareview.com/04092026-china-still-buying-iranian-oil-but-volumes-fall-under-u-s-blockade-analysis/"
+    },
+    {
+     "src": "Al Jazeera",
+     "d": "2026-04-25",
+     "h": "US sanctions China's 'teapot' refinery for buying Iranian oil",
+     "s": "Washington targets one of the small Chinese refiners at the centre of the Iranian oil trade.",
+     "u": "https://www.aljazeera.com/news/2026/4/25/us-sanctions-chinas-teapot-refinery-for-buying-iranian-oil"
+    }
+   ]
+  },
+  {
+   "id": "nk-crypto",
+   "name": "North Korea crypto heists",
+   "items": []
+  },
+  {
+   "id": "shadow-fleet",
+   "name": "Shadow fleet",
+   "items": []
+  },
+  {
+   "id": "sahel",
+   "name": "Sahel",
+   "items": []
+  }
+ ]
+}
