@@ -3,6 +3,7 @@
 import fs from 'node:fs';
 import admin from 'firebase-admin';
 
+if (!process.env.FIREBASE_SERVICE_ACCOUNT) { console.log('Firebase is not set up yet, so no alerts are sent.'); process.exit(0); }
 const now = new Date();
 const ams = new Intl.DateTimeFormat('en-CA', {timeZone: 'Europe/Amsterdam', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', hourCycle: 'h23'}).formatToParts(now);
 const part = t => ams.find(p => p.type === t).value;
