@@ -1,7 +1,7 @@
 # Modern Machiavelli app
 
 An installable web app (PWA) for the Modern Machiavelli briefings. Plain HTML, CSS and JavaScript, no build step.
-Status (20 Dec 2026): private test build only. Nothing is online yet. Rick decides when it goes public.
+Live since 21 Dec 2026 at https://rickjuliansa-sketch.github.io/modern-machiavelli/ (GitHub Pages from main).
 
 ## What is where
 - `index.html`, `css/app.css`, `js/app.js` (screens), `js/themes.js` (12 city themes), `lib/` (marked, DOMPurify)
@@ -22,10 +22,10 @@ Status (20 Dec 2026): private test build only. Nothing is online yet. Rick decid
    Countries: CN, US
    ```
    (Or add the same fields to `data/summaries.json`.) A line `**Forecast (logged):** ... Probability N%` is picked up automatically into `data/forecasts.json`; fill in its `due` date.
-2. Run `python3 -I tools/build_papers.py <weekly_dir> papers.json`.
+2. From the repo root run `python3 -I tools/build_papers.py` (reads /mnt/project-files/papers/weekly, writes papers.json).
 3. When a forecast resolves, set its `outcome` to 1 (yes) or 0 (no) in `data/forecasts.json`.
 4. News: add free-to-read articles only to `data/news.json` (headline, source, date, 2-line summary in our words, link). Never copy articles.
-5. Publish the updated files (for now: update the private test artifact; later: push to the hosting repo).
+5. Commit and push to main. GitHub Pages redeploys in about a minute, and the push of papers.json sends the "new briefing" alert to everyone who turned alerts on (once per paper).
 
 ## Turn on alerts and the leaderboard (needs Rick, free)
 Both need a small free backend: Firebase, Spark plan (no card needed). Not set up yet.
