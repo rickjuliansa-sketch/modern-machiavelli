@@ -78,5 +78,15 @@
   "dueText": "31 Mar 2027",
   "outcome": null,
   "resolved": null
+ },
+ {
+  "id": "F-2026-12-23",
+  "paper": "2026-12-23",
+  "q": "In its January 2027 review, the EU sets the Russian crude price cap above $44.10 per barrel",
+  "p": 40,
+  "due": "2027-02-28",
+  "dueText": "28 Feb 2027",
+  "outcome": null,
+  "resolved": null
  }
 ]
