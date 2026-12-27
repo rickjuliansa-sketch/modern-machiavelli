@@ -88,5 +88,15 @@
   "dueText": "28 Feb 2027",
   "outcome": null,
   "resolved": null
+ },
+ {
+  "id": "F-2026-12-27",
+  "paper": "2026-12-27",
+  "q": "By 31 December 2027, at least one further African state, beyond Mali and Niger, formally breaks diplomatic relations with Ukraine, citing Ukrainian military or intelligence activity in Africa",
+  "p": 20,
+  "due": "2027-12-31",
+  "dueText": "31 Dec 2027",
+  "outcome": null,
+  "resolved": null
  }
 ]
