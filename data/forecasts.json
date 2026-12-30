@@ -98,5 +98,15 @@
   "dueText": "31 Dec 2027",
   "outcome": null,
   "resolved": null
+ },
+ {
+  "id": "F-2026-12-30",
+  "paper": "2026-12-30",
+  "q": "Suspected North Korea-linked crypto theft in calendar year 2027 exceeds $2 billion, according to Chainalysis's year-end figures",
+  "p": 70,
+  "due": "2027-12-31",
+  "dueText": "31 Dec 2027",
+  "outcome": null,
+  "resolved": null
  }
 ]
